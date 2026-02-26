@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{shared/layout}">
+<head>
+  <title layout:fragment="title">Cảm ơn - Fruit Store</title>
+  <style>
+    .thankyou-card { border-radius:12px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.1); }
+    .thankyou-header { background:#198754; color:#fff; padding:1.5rem; text-align:center; }
+    .thankyou-header h2 { margin:0; font-weight:600; }
+    .order-summary { padding:1.5rem; }
+    .order-summary h5 { font-weight:600; margin-bottom:1rem; }
+    .order-items td { vertical-align:middle; }
+    .order-items img { height:60px; border-radius:4px; }
+    .total { font-size:1.2rem; font-weight:700; color:#198754; }
+  </style>
+</head>
+<body>
+<section layout:fragment="content">
+  <div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a th:href="@{/}">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Cảm ơn</li>
+      </ol>
+    </nav>
+
+    <div class="thankyou-card">
+      <div class="thankyou-header">
+        <h2>Cảm ơn bạn đã mua hàng!</h2>
+        <p class="mb-0">Đơn hàng của bạn đã được ghi nhận thành công.</p>
+      </div>
+      <div class="order-summary">
+        <h5>Chi tiết đơn hàng</h5>
+        <table class="table table-sm order-items">
+          <thead>
+            <tr>
+              <th>Hình ảnh</th>
+              <th>Sản phẩm</th>
+              <th>Số lượng</th>
+              <th>Đơn giá</th>
+              <th>Tổng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="item : ${orderItems}">
+              <td>
+                <img th:src="${item.imageUrl == null ? '/img/placeholder.png' 
+                                : (item.imageUrl.startsWith('http') ? item.imageUrl 
+                                : (item.imageUrl.startsWith('/') ? item.imageUrl : '/img/' + item.imageUrl))}"
+                    th:alt="${item.title}"
+                    class="product-img"
+                    style="width:80px; height:60px; object-fit:cover; background:#f6f6f6; border-radius:4px;"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='/img/placeholder.png';" />
+              </td>
+              <td th:text="${item.title}">Tên sản phẩm</td>
+              <td th:text="${item.quantity}">1</td>
+              <td th:text="${#numbers.formatDecimal(item.unitPrice,0,'POINT',0,'COMMA') + ' đ'}">50,000 đ</td>
+              <td th:text="${#numbers.formatDecimal(item.unitPrice * item.quantity,0,'POINT',0,'COMMA') + ' đ'}">50,000 đ</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="text-end total" th:if="${order != null}">
+          Tổng cộng: <span th:text="${#numbers.formatDecimal(order.totalAmount,0,'POINT',0,'COMMA') + ' đ'}">0 đ</span>
+        </div>
+        <div class="mt-3 text-center">
+          <a th:href="@{/}" class="btn btn-success">Quay về trang chủ</a>
+          <a th:href="@{/order/history}" class="btn btn-outline-secondary">Xem lịch sử đơn hàng</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{shared/layout}"
+      lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Quản lý Article</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body>
+<section class="container mt-5" layout:fragment="content">
+    <h2 class="text-success mb-4">Quản lý Article</h2>
+
+    <!-- Form thêm Article -->
+    <form th:action="@{/admin/articles/save}" method="post" class="card p-4 mb-4 shadow-sm">
+        <div class="mb-3">
+            <label for="title" class="form-label">Tiêu đề:</label>
+            <input type="text" id="title" name="title" class="form-control" placeholder="Nhập tiêu đề" required>
+        </div>
+        <div class="mb-3">
+            <label for="content" class="form-label">Nội dung:</label>
+            <textarea id="content" name="content" class="form-control" rows="4" placeholder="Nhập nội dung" required></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="categoryId" class="form-label">Category ID:</label>
+            <input type="number" id="categoryId" name="categoryId" class="form-control" placeholder="Nhập ID Category" required>
+        </div>
+        <div class="mb-3">
+        <label for="price" class="form-label">Giá:</label>
+            <input type="number" id="price" name="price" class="form-control" placeholder="Nhập giá sản phẩm" min="0" step="1000" required>
+        </div>
+        <div class="mb-3">
+        <label for="stockQuantity" class="form-label">Số lượng trong kho:</label>
+            <input type="number" id="stockQuantity" name="stockQuantity" class="form-control" placeholder="Nhập số lượng" min="0" required>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Thêm Article</button>
+    </form>
+
+    <!-- Bảng danh sách Article -->
+    <table class="table table-bordered">
+        <thead class="table-light">
+        <tr>
+            <th>ID</th>
+            <th>Tiêu đề</th>
+            <th>Nội dung</th>
+            <th>Danh mục</th>
+            <th>Giá</th>
+            <th>Kho</th>
+            <th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="art : ${articles}">
+            <td th:text="${art.articleId}">1</td>
+            <td th:text="${art.title}">Tiêu đề</td>
+            <td th:text="${art.content}">Nội dung</td>
+            <td th:text="${art.categoryId}">1</td>
+            <td th:text="${#numbers.formatDecimal(art.price, 0, 'COMMA', 0, 'POINT')}">0</td>
+            <td th:text="${art.stockQuantity}">0</td>
+            <td>
+                <a th:href="@{/admin/articles/delete/{id}(id=${art.articleId})}"
+                   class="btn btn-sm btn-danger"
+                   onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

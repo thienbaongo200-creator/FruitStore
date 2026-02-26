@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{shared/layout}">
+<head>
+    <title layout:fragment="title" th:text="${article.title}">Chi tiết sản phẩm</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; }
+        .card { border-radius: 12px; transition: transform .25s ease, box-shadow .25s ease; }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.1); }
+        .img-main { height: 360px; object-fit: cover; border-radius: 12px; width: 100%; transition: transform .3s ease; }
+        .img-main:hover { transform: scale(1.05); }
+        .img-thumb { height: 160px; object-fit: cover; width: 100%; border-radius: 8px; }
+        .price-tag { color: #dc3545; font-weight: 700; font-size: 1.5rem; }
+        .badge-unit { background: #eef9f1; color: #198754; border-radius: 6px; padding: 2px 8px; font-size: 0.9rem; }
+        .muted { color: #6c757d; }
+        .btn { border-radius: 8px; }
+        .section-title { font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; font-size: 1.25rem; }
+    </style>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="container py-5">
+        <div class="row g-4">
+
+            <!-- Sidebar danh mục -->
+            <div class="col-md-3">
+                <div class="p-3 border rounded bg-white shadow-sm">
+                    <h5 class="mb-3 text-uppercase text-success">Danh mục sản phẩm</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item" th:each="c : ${categories}">
+                            <a th:href="@{/home/category/{id}(id=${c.categoryId})}"
+                               th:text="${c.categoryName}"
+                               class="text-decoration-none text-dark"></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Chi tiết sản phẩm -->
+            <div class="col-md-9">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="row g-4">
+                            <!-- Ảnh lớn -->
+                            <div class="col-md-6">
+                                <img class="img-main"
+                                     th:src="${article.imageUrl == null ? '/img/placeholder.png' 
+                                              : (article.imageUrl.startsWith('http') ? article.imageUrl 
+                                              : (article.imageUrl.startsWith('/') ? article.imageUrl : '/img/' + article.imageUrl))}"
+                                     th:alt="${article.title}"
+                                     loading="lazy"
+                                     onerror="this.onerror=null;this.src='/img/placeholder.png';" />
+                            </div>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="col-md-6 d-flex flex-column">
+                                <h2 class="fw-bold mb-3" th:text="${article.title}"></h2>
+                                <p class="mb-3 text-muted" th:text="${article.description}"></p>
+
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <span class="price-tag"
+                                          th:text="${article.price != null ? #numbers.formatDecimal(article.price,0,'POINT',0,'COMMA') + ' VNĐ' : 'Liên hệ'}"></span>
+                                    <span class="badge-unit" th:if="${article.unit != null && article.unit != ''}"
+                                          th:text="${'/' + article.unit}"></span>
+                                    <span class="muted">Tồn kho: <strong th:text="${article.stockQuantity}"></strong></span>
+                                </div>
+
+                                <!-- Hành động -->
+                                <div class="d-flex gap-2 mb-3">
+                                    <form th:action="@{/wishlist/add}" method="post">
+                                        <input type="hidden" name="articleId" th:value="${article.articleId}" />
+                                        <button class="btn btn-outline-danger" type="submit">
+                                            <i class="fa-solid fa-heart-circle-plus"></i> Yêu thích
+                                        </button>
+                                    </form>
+
+                                    <form th:action="@{/cart/add}" method="post" class="d-flex gap-2">
+                                        <input type="hidden" name="articleId" th:value="${article.articleId}" />
+                                        <input type="number" name="quantity" value="1" min="1"
+                                               class="form-control" style="max-width: 80px;" />
+                                        <button class="btn btn-success" type="submit">
+                                            <i class="fa-solid fa-cart-plus"></i> Giỏ hàng
+                                        </button>
+                                    </form>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm đã xem -->
+                <div class="section-title">Sản phẩm đã xem</div>
+                <div class="row g-3" th:if="${viewed != null and !#lists.isEmpty(viewed)}">
+                    <div class="col-md-4" th:each="item : ${viewed}">
+                        <div class="card h-100 shadow-sm" th:if="${item != null}">
+                            <img class="img-thumb"
+                                 th:src="${item.imageUrl == null ? '/img/placeholder.png' 
+                                          : (item.imageUrl.startsWith('http') ? item.imageUrl 
+                                          : (item.imageUrl.startsWith('/') ? item.imageUrl : '/img/' + item.imageUrl))}"
+                                 th:alt="${item.title}"
+                                 loading="lazy"
+                                 onerror="this.onerror=null;this.src='/img/placeholder.png';" />
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <a th:href="@{/details/{id}(id=${item.articleId})}"
+                                       th:text="${item.title}"
+                                       class="text-decoration-none text-dark fw-bold"></a>
+                                </h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /col-md-9 -->
+        </div><!-- /row -->
+    </div><!-- /container -->
+</section>
+</body>
+</html>

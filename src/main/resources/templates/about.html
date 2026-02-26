@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{shared/layout}">
+<head>
+    <title layout:fragment="title">Giới thiệu FruitShop</title>
+    <style>
+        .about-hero {
+            background: url('/img/about-banner.jpg') center/cover no-repeat;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+        }
+        .about-hero h1 {
+            font-size: 2.2rem;
+            font-weight: bold;
+        }
+        .section {
+            padding: 1.5rem 1rem;
+            margin: 0;
+        }
+        .section h2 {
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .section p, .section li {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0.3rem 0;
+        }
+        .highlight {
+            color: #ff7a00;
+            font-weight: bold;
+        }
+        .testimonial {
+            background-color: #f8f9fa;
+            padding: 0.8rem;
+            border-left: 4px solid #28a745;
+            margin-bottom: 0.8rem;
+        }
+        .testimonial p {
+            margin: 0;
+        }
+        .testimonial footer {
+            font-size: 0.95rem;
+            color: #28a745; /* màu sáng nổi bật */
+            font-weight: bold;
+        }
+        .map-container {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+        .btn-lg {
+            padding: 0.6rem 1.5rem;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+<section layout:fragment="content">
+
+    <div class="container section">
+        <h2>Giới thiệu</h2>
+        <p><span class="highlight">FruitShop</span> được thành lập với mong muốn mang đến nguồn trái cây 
+           <strong>sạch – tươi – an toàn</strong> cho mọi gia đình. Chúng tôi không chỉ cung cấp sản phẩm, 
+           mà còn lan tỏa lối sống lành mạnh và yêu thiên nhiên.</p>
+    </div>
+
+    <div class="container section">
+        <h2>Sứ mệnh</h2>
+        <ul>
+            <li>Đảm bảo trái cây tươi ngon, không chất bảo quản.</li>
+            <li>Giao hàng nhanh chóng trong vòng 2 giờ tại nội thành.</li>
+            <li>Tư vấn dinh dưỡng và lựa chọn theo mùa.</li>
+            <li>Đồng hành cùng nông trại sạch, phát triển bền vững.</li>
+        </ul>
+    </div>
+
+    <div class="container section">
+        <h2>Vì sao chọn FruitShop?</h2>
+        <ul>
+            <li>Sản phẩm đa dạng: nhập khẩu & nội địa chất lượng cao.</li>
+            <li>Giá cả hợp lý, nhiều combo tiết kiệm.</li>
+            <li>Chính sách đổi trả rõ ràng, bảo vệ quyền lợi khách hàng.</li>
+            <li>Đội ngũ chăm sóc thân thiện, phản hồi nhanh chóng.</li>
+        </ul>
+    </div>
+
+    <div class="container section">
+        <h2>Khách hàng nói gì?</h2>
+        <div class="testimonial">
+            <p><i class="fa-solid fa-quote-left"></i> “Trái cây ở FruitShop luôn tươi ngon, dịch vụ giao hàng nhanh chóng. Tôi rất yên tâm khi mua cho cả nhà.” <i class="fa-solid fa-quote-right"></i></p>
+            <footer class="text-end">— Chị Lan, Quận 3</footer>
+        </div>
+        <div class="testimonial">
+            <p><i class="fa-solid fa-quote-left"></i> “Tôi thích nhất combo trái cây theo mùa, vừa tiết kiệm vừa đa dạng. Các bé nhà tôi rất thích.” <i class="fa-solid fa-quote-right"></i></p>
+            <footer class="text-end">— Anh Minh, Quận 7</footer>
+        </div>
+        <div class="testimonial">
+            <p><i class="fa-solid fa-quote-left"></i> “Nhân viên tư vấn nhiệt tình, giúp tôi chọn loại trái cây phù hợp cho người lớn tuổi. Rất hài lòng.” <i class="fa-solid fa-quote-right"></i></p>
+            <footer class="text-end">— Cô Hạnh, Bình Thạnh</footer>
+        </div>
+        <div class="testimonial">
+            <p><i class="fa-solid fa-quote-left"></i> “Tôi đặt hàng online và nhận được trong vòng 1 giờ. Trái cây đóng gói cẩn thận, chất lượng tuyệt vời.” <i class="fa-solid fa-quote-right"></i></p>
+            <footer class="text-end">— Bạn Thảo, Quận 1</footer>
+        </div>
+    </div>
+
+    <div class="container section">
+        <h2>Địa chỉ & Bản đồ</h2>
+        <p><i class="fa-solid fa-location-dot"></i> 236 Đ. Lê Văn Sỹ, Phường 1, Tân Bình, TP.HCM</p>
+        <iframe class="map-container"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.123456789!2d106.666666!3d10.800000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f123456789%3A0xabcdef123456789!2s236%20L%C3%AA%20V%C4%83n%20S%E1%BB%B9%2C%20Ph%C6%B0%E1%BB%9Dng%201%2C%20T%C3%A2n%20B%C3%ACnh%2C%20TP.HCM!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s"
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+
+    <div class="container section text-center">
+        <a href="/contact" class="btn btn-success btn-lg">Liên hệ ngay</a>
+    </div>
+
+</section>
+</body>
+</html>

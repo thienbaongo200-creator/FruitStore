@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{shared/layout}"
+      lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Chỉnh sửa Category</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body>
+<section class="container mt-5" layout:fragment="content">
+    <h2 class="text-primary mb-4">Chỉnh sửa Category</h2>
+
+    <form th:action="@{/admin/categories/editcate/{id}(id=${category.categoryId})}" th:object="${category}" method="post" class="row g-3">
+        <div class="col-12">
+            <label for="categoryName" class="form-label">Tên Category</label>
+            <input type="text" th:field="*{categoryName}" class="form-control" id="categoryName" required>
+        </div>
+        <div class="col-12">
+            <label for="description" class="form-label">Mô tả</label>
+            <input type="text" th:field="*{description}" class="form-control" id="description" required>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+            <a th:href="@{/admin/categories}" class="btn btn-secondary ms-2">Quay lại</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>

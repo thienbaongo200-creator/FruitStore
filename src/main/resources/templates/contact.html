@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{shared/layout}">
+<head>
+    <title layout:fragment="title">Liên hệ FruitShop</title>
+</head>
+<body>
+<section layout:fragment="content" class="container mt-5">
+    <h2 class="mb-4">Liên hệ với chúng tôi</h2>
+
+    <!-- Hiển thị thông báo -->
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <!-- Form liên hệ -->
+    <form th:action="@{/contact/send}" method="post" class="row g-3">
+        <div class="col-md-6">
+            <label for="name" class="form-label"><i class="fa-solid fa-user"></i> Họ và tên</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="col-md-6">
+            <label for="phone" class="form-label"><i class="fa-solid fa-phone"></i> Số điện thoại</label>
+            <input type="tel" class="form-control" id="phone" name="phone" pattern="[0-9]{10}" required>
+        </div>
+        <div class="col-md-6">
+            <label for="email" class="form-label"><i class="fa-solid fa-envelope"></i> Email</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+        <div class="col-12">
+            <label for="subject" class="form-label">Tiêu đề</label>
+            <input type="text" class="form-control" id="subject" name="subject" required>
+        </div>
+        <div class="col-12">
+            <label for="message" class="form-label">Nội dung</label>
+            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-success">Gửi liên hệ</button>
+            <button type="reset" class="btn btn-secondary">Xóa nội dung</button>
+        </div>
+    </form>
+
+</section>
+</body>
+</html>

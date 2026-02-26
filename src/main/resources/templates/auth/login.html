@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{shared/layout}"
+      lang="vi">
+<head>
+    <title layout:fragment="title">Đăng nhập - FruitShop</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="container mt-5" style="max-width: 500px;">
+        <h2 class="text-success text-center mb-4">Đăng nhập tài khoản</h2>
+
+        <!-- Form đăng nhập nội bộ -->
+        <form th:action="@{/auth/login}" method="post" class="card shadow-sm p-4">
+            <div class="mb-3">
+                <label for="email" class="form-label">Email:</label>
+                <input type="text" id="email" name="username" class="form-control" placeholder="Nhập email">
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Mật khẩu:</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="Nhập mật khẩu">
+            </div>
+            <button type="submit" class="btn btn-success w-100">Đăng nhập</button>
+        </form>
+
+        <!-- Đăng nhập bằng Google -->
+        <div class="text-center mt-3">
+            <a href="/oauth2/authorization/google" class="btn btn-outline-danger w-100">
+                </i> Đăng nhập bằng Google
+            </a>
+        </div>
+
+    </div>
+</section>
+</body>
+</html>

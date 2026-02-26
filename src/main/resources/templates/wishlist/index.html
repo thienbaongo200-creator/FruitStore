@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{shared/layout}">
+<head>
+    <title layout:fragment="title">Wishlist</title>
+    <style>
+        .wish-card { border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); overflow: hidden; }
+        .wish-img { width: 100%; height: 160px; object-fit: cover; background:#f6f6f6; }
+        .wish-body { padding: 12px 14px; }
+        .wish-title { font-size: 1rem; font-weight: 600; margin: 0 0 6px; }
+        .wish-price { color: #e83e8c; font-weight: 700; }
+        .wish-meta { color: #6c757d; font-size: .9rem; }
+        .empty-state { text-align:center; padding: 48px 20px; border-radius: 12px; background:#fff8f9; }
+        .actions-row { display:flex; gap:8px; align-items:center; }
+        @media (max-width:576px) { .wish-img { height: 140px; } }
+    </style>
+</head>
+<body>
+<section layout:fragment="content" class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-danger fw-bold mb-0">Sản phẩm yêu thích</h2>
+        <a th:href="@{ / }" class="btn btn-outline-secondary btn-sm">Tiếp tục mua sắm</a>
+    </div>
+
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div th:if="${items == null or #lists.isEmpty(items)}" class="empty-state mb-4">
+        <div style="font-size:48px; margin-bottom:12px;">💖</div>
+        <h4 class="mb-2">Bạn chưa có sản phẩm yêu thích</h4>
+        <p class="text-muted mb-3">Thêm sản phẩm vào danh sách để lưu lại sau này.</p>
+        <a th:href="@{ / }" class="btn btn-success">Bắt đầu mua sắm</a>
+    </div>
+
+    <div class="row g-3" th:if="${items != null and !#lists.isEmpty(items)}">
+        <div class="col-12 col-md-6 col-lg-4" th:each="wi : ${items}">
+            <div class="card wish-card h-100">
+                <img class="wish-img"
+                     th:src="@{/img/{url}(url=${wi.article.imageUrl})}"
+                     th:alt="${wi.article.title}"
+                     onerror="this.src='/images/placeholder.png'">
+                <div class="wish-body d-flex flex-column justify-content-between h-100">
+                    <div>
+                        <p class="wish-title" th:text="${wi.article.title}">Tên sản phẩm</p>
+                        <div class="wish-meta mb-2">
+                            <span th:if="${wi.article.unit != null}" th:text="'Đơn vị: ' + ${wi.article.unit}"></span>
+                        </div>
+                        <div class="wish-price mb-1"
+                             th:text="${wi.article.price != null ? #numbers.formatDecimal(wi.article.price,0,'POINT',0,'COMMA') + ' VNĐ' : ''}">0 VNĐ</div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <div class="text-muted small"
+                             th:text="${wi.createdDate != null ? #temporals.format(wi.createdDate, 'dd/MM/yyyy') : ''}"></div>
+
+                        <div class="actions-row">
+                            <form th:action="@{/cart/add}" method="post" style="display:inline-block;">
+                                <input type="hidden" name="articleId" th:value="${wi.article.articleId}">
+                                <input type="hidden" name="quantity" value="1">
+                                <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <button type="submit" class="btn btn-sm btn-success" title="Thêm vào giỏ">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </form>
+
+                            <form th:action="@{/wishlist/delete}" method="post" style="display:inline-block;"
+                                  onsubmit="return confirm('Bạn có chắc muốn xóa sản phẩm này khỏi danh sách yêu thích?');">
+                                <input type="hidden" name="wishlistItemId"
+                                       th:value="${wi.wishlistItemId != null ? wi.wishlistItemId : wi.article.articleId}">
+                                <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <button type="submit" class="btn btn-outline-danger btn-sm" title="Xóa">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex justify-content-between align-items-center">
+        <div class="text-muted">Tổng <span th:text="${items != null ? items.size() : 0}">0</span> sản phẩm</div>
+        <form th:action="@{/wishlist/clear}" method="post" onsubmit="return confirm('Xóa toàn bộ sản phẩm?');">
+            <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button class="btn btn-outline-secondary btn-sm">Xóa toàn bộ</button>
+        </form>
+    </div>
+
+</section>
+
+<script>
+    // keyboard accessibility: focus outline for action buttons
+    document.querySelectorAll('.actions-row button').forEach(b => {
+        b.addEventListener('keydown', e => {
+            if (e.key === 'Enter') b.click();
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{shared/layout}"
+      lang="vi">
+<head>
+    <title layout:fragment="title">Kết quả tìm kiếm</title>
+    <style>
+        /* Cố định khung ảnh cho đều nhau */
+        .product-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: .5rem .5rem 0 0;
+            transition: transform .3s ease;
+        }
+        .card:hover .product-img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+<section layout:fragment="content" class="container py-5">
+
+    <!-- Tiêu đề -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-primary mb-0">
+            Kết quả tìm kiếm cho "<span th:text="${q}"></span>"
+        </h3>
+        <span class="badge bg-secondary fs-6" th:text="${#lists.size(results)} + ' sản phẩm'"></span>
+    </div>
+
+    <!-- Nếu không có kết quả -->
+    <div th:if="${results == null or #lists.isEmpty(results)}" class="alert alert-warning text-center">
+        <i class="bi bi-exclamation-triangle"></i> Không tìm thấy sản phẩm nào phù hợp.
+    </div>
+
+    <!-- Danh sách kết quả -->
+    <div class="row g-4" th:if="${results != null and !#lists.isEmpty(results)}">
+        <div class="col-sm-6 col-md-4 col-lg-3" th:each="a : ${results}">
+            <div class="card h-100 border-0 shadow-sm">
+                <!-- Ảnh sản phẩm -->
+                <div class="position-relative">
+                    <img th:src="@{/img/{url}(url=${a.imageUrl})}" th:alt="${a.title}" class="product-img">
+                    <span class="badge bg-success position-absolute top-0 end-0 m-2 px-2 py-1">
+                        <span th:text="${#numbers.formatDecimal(a.price,0,'POINT',0,'COMMA')}"></span> VNĐ
+                    </span>
+                </div>
+
+                <!-- Nội dung -->
+                <div class="card-body d-flex flex-column">
+                    <h6 class="card-title fw-bold text-dark mb-2" th:text="${a.title}"></h6>
+                    <p class="text-muted small mb-3" th:text="'Đơn vị: ' + ${a.unit}"></p>
+
+                    <div class="mt-auto">
+                         <a th:href="@{/details/{id}(id=${a.articleId})}" 
+                           class="btn btn-primary w-100">
+                            <i class="bi bi-box-arrow-up-right"></i> Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

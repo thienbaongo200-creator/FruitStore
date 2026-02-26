@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{shared/layout}">
+<head>
+  <title layout:fragment="title">Lịch sử đơn hàng - Fruit Store</title>
+  <style>
+    .order-card { border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,.1); margin-bottom:1rem; }
+    .order-header { background:#f8f9fa; padding:.75rem 1rem; font-weight:600; }
+    .order-body { padding:1rem; }
+    .order-total { font-weight:700; color:#198754; }
+  </style>
+</head>
+<body>
+<section layout:fragment="content">
+  <div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a th:href="@{/}">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Lịch sử đơn hàng</li>
+      </ol>
+    </nav>
+
+    <h3 class="mb-3">Lịch sử đơn hàng của bạn</h3>
+
+    <div th:if="${#lists.isEmpty(orders)}">
+      <p>Bạn chưa có đơn hàng nào.</p>
+    </div>
+
+    <div th:each="order : ${orders}" class="order-card">
+      <div class="order-header">
+        Mã đơn: <span th:text="${order.orderId}">#123</span> |
+        Ngày đặt: <span th:text="${#dates.format(order.orderDate, 'dd/MM/yyyy HH:mm')}">19/11/2025</span> |
+        Trạng thái: <span th:text="${order.status}">NEW</span>
+      </div>
+      <div class="order-body">
+        Tổng tiền: <span class="order-total"
+          th:text="${#numbers.formatDecimal(order.totalAmount,0,'POINT',0,'COMMA') + ' đ'}">0 đ</span>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

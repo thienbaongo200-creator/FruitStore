@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{shared/layout}">
+<head>
+    <title layout:fragment="title">Thông tin cá nhân</title>
+    <style>
+        .profile-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            padding: 2rem;
+            transition: 0.3s ease-in-out;
+        }
+        .profile-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        .profile-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid #f8f9fa;
+        }
+        .profile-table th {
+            width: 150px;
+            background-color: #f8f9fa;
+            font-weight: 500;
+        }
+        .alert-success {
+            color: #28a745;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        .btn-edit {
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+<section layout:fragment="content">
+    <div class="container py-4">
+        <div class="profile-card text-center">
+            <div class="profile-header">Thông tin tài khoản</div>
+
+            <!-- Thông báo -->
+            <p th:if="${param.success}" class="alert-success">Đăng nhập thành công</p>
+            <p th:if="${param.create}" class="alert-success">Đăng ký thành công</p>
+
+            <!-- Bảng thông tin -->
+            <table class="table table-bordered profile-table text-start">
+                <tr><th>ID</th><td th:text="${id}"></td></tr>
+                <tr><th>Email</th><td th:text="${email}"></td></tr>
+                <tr><th>Họ</th><td th:text="${familyName}"></td></tr>
+                <tr><th>Tên</th><td th:text="${givenName}"></td></tr>
+                <tr><th>Họ và tên</th><td th:text="${name}"></td></tr>
+            </table>
+
+        </div>
+    </div>
+</section>
+</body>
+</html>
